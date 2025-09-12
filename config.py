@@ -101,7 +101,7 @@ config.set('content.images', True, 'devtools://*')
 #   - access: Allow reading from and writing to the clipboard.
 #   - access-paste: Allow accessing the clipboard and pasting clipboard content.
 #   - ask: Prompt when requested (grants 'access-paste' permission).
-config.set('content.javascript.clipboard', 'access-paste', 'https://chatgpt.com')
+# config.set('content.javascript.clipboard', 'access-paste', 'https://chatgpt.com')
 
 # Enable JavaScript.
 # Type: Bool
