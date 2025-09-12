@@ -242,7 +242,9 @@ rose_pine_light = {
 
 colors = rose_pine_dark if dark_mode else rose_pine_light
 
-# Aplicando tema
+# Aplicando
+# -----------------------
+# Completion / sugestões
 c.colors.completion.fg = colors["text"]
 c.colors.completion.odd.bg = colors["surface"]
 c.colors.completion.even.bg = colors["base"]
@@ -251,13 +253,15 @@ c.colors.completion.category.fg = colors["base"]
 c.colors.completion.item.selected.bg = colors["rose"]
 c.colors.completion.item.selected.fg = colors["base"]
 
+# Statusbar
 c.colors.statusbar.normal.bg = colors["base"]
-c.colors.statusbar.normal.fg = colors["text"]
+c.colors.statusbar.normal.fg = colors["text"]  # agora usa cor do tema, legível no claro
 c.colors.statusbar.insert.bg = colors["pine"]
 c.colors.statusbar.insert.fg = colors["base"]
 c.colors.statusbar.command.bg = colors["overlay"]
 c.colors.statusbar.command.fg = colors["text"]
 
+# Tabs
 c.colors.tabs.bar.bg = colors["base"]
 c.colors.tabs.odd.bg = colors["surface"]
 c.colors.tabs.even.bg = colors["base"]
@@ -265,8 +269,35 @@ c.colors.tabs.selected.odd.bg = colors["pine"]
 c.colors.tabs.selected.even.bg = colors["pine"]
 c.colors.tabs.selected.odd.fg = colors["base"]
 c.colors.tabs.selected.even.fg = colors["base"]
+c.colors.tabs.indicator.start = colors["rose"]
+c.colors.tabs.indicator.stop = colors["gold"]
+c.colors.tabs.indicator.error = colors["love"]
 
+# Abas não ativas
+c.colors.tabs.odd.fg = colors["subtle"]   # texto das abas inativas
+c.colors.tabs.even.fg = colors["subtle"]
+c.colors.tabs.odd.bg = colors["surface"]  # fundo das abas inativas
+c.colors.tabs.even.bg = colors["surface"]
+
+# Downloads
 c.colors.downloads.bar.bg = colors["base"]
 c.colors.downloads.start.bg = colors["pine"]
 c.colors.downloads.stop.bg = colors["foam"]
 c.colors.downloads.error.bg = colors["love"]
+
+# Hints, prompt e mensagens
+c.colors.hints.bg = colors["gold"]
+c.colors.hints.fg = colors["base"]
+c.colors.messages.info.bg = colors["overlay"]
+c.colors.messages.info.fg = colors["text"]
+c.colors.messages.warning.bg = colors["love"]
+c.colors.messages.warning.fg = colors["base"]
+c.colors.messages.error.bg = colors["love"]
+c.colors.messages.error.fg = colors["base"]
+
+# URL / link no rodapé (statusbar)
+c.colors.statusbar.url.fg = colors["text"]                  # texto normal do link
+c.colors.statusbar.url.success.http.fg = colors["foam"]     # HTTP carregado
+c.colors.statusbar.url.success.https.fg = colors["foam"]    # HTTPS carregado
+c.colors.statusbar.url.error.fg = colors["love"]            # URL com erro
+c.colors.statusbar.url.hover.fg = colors["gold"]            # hover sobre URL
