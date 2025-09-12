@@ -164,11 +164,44 @@ config.bind('L', 'tab-next')
 
 # ---------- ROSE-PINE THEME ----------
 # Fonte: https://github.com/rose-pine/qutebrowser
-import os
-
 # Escolher tema dinamicamente: "dark" ou "light"
 # Aqui um exemplo simples: se a variável de ambiente "DARK_MODE" = 1, usa dark
-dark_mode = os.getenv("DARK_MODE", "1") == "1"
+import subprocess
+import platform
+
+def system_dark_mode() -> bool:
+    try:
+        system = platform.system()
+
+        if system == "Darwin":  # macOS
+            result = subprocess.run(
+                ["defaults", "read", "-g", "AppleInterfaceStyle"],
+                capture_output=True, text=True
+            )
+            return "Dark" in result.stdout
+
+        elif system == "Linux":  # GNOME 42+
+            result = subprocess.run(
+                ["gsettings", "get", "org.gnome.desktop.interface", "color-scheme"],
+                capture_output=True, text=True
+            )
+            return "dark" in result.stdout.lower()
+
+        elif system == "Windows":
+            result = subprocess.run(
+                ["reg", "query",
+                 "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+                 "/v", "AppsUseLightTheme"],
+                capture_output=True, text=True
+            )
+            return "0x0" in result.stdout
+
+    except Exception:
+        return False
+
+    return False
+
+dark_mode = system_dark_mode()
 
 # Paletas rose-pine
 rose_pine_dark = {
